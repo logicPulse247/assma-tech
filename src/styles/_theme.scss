@@ -1,0 +1,114 @@
+:root,
+[data-theme="light"] {
+  --saiz-color-primary: #0F0F10;
+  --saiz-color-primary-hover: #28282B;
+  --saiz-color-secondary: #333333;
+  --saiz-color-accent: #6B7280;
+
+  --saiz-color-background: #FFFFFF;
+  --saiz-color-surface: #F9FAFB;
+  --saiz-color-surface-hover: #F3F4F6;
+  --saiz-color-backdrop: rgba(15, 15, 16, 0.5);
+
+  --saiz-color-text: #0F0F10;
+  --saiz-color-text-secondary: #6B7280;
+  --saiz-color-text-muted: #9CA3AF;
+  --saiz-color-text-disabled: #D1D5DB;
+  --saiz-color-text-inverse: #FFFFFF;
+
+  --saiz-color-border: #E5E7EB;
+  --saiz-color-border-light: rgba(15, 15, 16, 0.08);
+  --saiz-color-border-dark: #D1D5DB;
+
+  --saiz-color-error: #EF4444;
+  --saiz-color-success: #7BBA80;
+  --saiz-color-warning: #EB7956;
+
+  --saiz-color-fit-tight: #EB7956;
+  --saiz-color-fit-right: #7BBA80;
+  --saiz-color-fit-loose: #F59E0B;
+
+  --saiz-btn-primary-bg: linear-gradient(90deg, #0F0F10 0%, #28282B 100%);
+  --saiz-btn-primary-text: #FFFFFF;
+  --saiz-btn-secondary-bg: #FFFFFF;
+  --saiz-btn-secondary-text: #0F0F10;
+  --saiz-btn-secondary-border: #ECECEC;
+
+  --saiz-card-bg: #FFFFFF;
+  --saiz-card-border: #ECECEC;
+  --saiz-input-bg: #FFFFFF;
+  --saiz-input-border: #ECECEC;
+
+  --saiz-progress-bg: rgba(15, 15, 16, 0.08);
+  --saiz-progress-fill: #0F0F10;
+
+  --saiz-gradient-top: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+  --saiz-gradient-bottom: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 57.35%);
+
+  --saiz-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --saiz-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --saiz-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --saiz-shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+  --saiz-avatar-opacity: 0.6;
+  --saiz-product-blend-mode: normal;
+  --saiz-product-opacity: 1;
+  --saiz-product-filter: none;
+}
+
+[data-theme="dark"] {
+  --saiz-color-primary: #FFFFFF;
+  --saiz-color-primary-hover: #E5E7EB;
+  --saiz-color-secondary: #E5E7EB;
+  --saiz-color-accent: #9CA3AF;
+
+  --saiz-color-background: #0F0F10;
+  --saiz-color-surface: #1A1A1C;
+  --saiz-color-surface-hover: #28282B;
+  --saiz-color-backdrop: rgba(0, 0, 0, 0.7);
+
+  --saiz-color-text: #FFFFFF;
+  --saiz-color-text-secondary: #9CA3AF;
+  --saiz-color-text-muted: #6B7280;
+  --saiz-color-text-disabled: #4B5563;
+  --saiz-color-text-inverse: #0F0F10;
+
+  --saiz-color-border: #374151;
+  --saiz-color-border-light: rgba(255, 255, 255, 0.1);
+  --saiz-color-border-dark: #4B5563;
+
+  --saiz-color-error: #F87171;
+  --saiz-color-success: #7BBA80;
+  --saiz-color-warning: #EB7956;
+
+  --saiz-color-fit-tight: #F87171;
+  --saiz-color-fit-right: #7BBA80;
+  --saiz-color-fit-loose: #FBBF24;
+
+  --saiz-btn-primary-bg: linear-gradient(90deg, #FFFFFF 0%, #E5E7EB 100%);
+  --saiz-btn-primary-text: #0F0F10;
+  --saiz-btn-secondary-bg: #1A1A1C;
+  --saiz-btn-secondary-text: #FFFFFF;
+  --saiz-btn-secondary-border: #374151;
+
+  --saiz-card-bg: #1A1A1C;
+  --saiz-card-border: #374151;
+  --saiz-input-bg: #1A1A1C;
+  --saiz-input-border: #374151;
+
+  --saiz-progress-bg: rgba(255, 255, 255, 0.1);
+  --saiz-progress-fill: #FFFFFF;
+
+  --saiz-gradient-top: linear-gradient(180deg, #0F0F10 0%, rgba(15, 15, 16, 0) 100%);
+  --saiz-gradient-bottom: linear-gradient(180deg, rgba(15, 15, 16, 0) 0%, #0F0F10 57.35%);
+
+  --saiz-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --saiz-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --saiz-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --saiz-shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+  --saiz-avatar-opacity: 0.7;
+  --saiz-product-blend-mode: normal;
+  --saiz-product-opacity: 1;
+  --saiz-product-filter: brightness(1.2) drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}

@@ -1,0 +1,312 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.selector-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0 16px;
+  padding-bottom: 16px;
+  overflow-y: auto;
+  background: var(--saiz-color-background);
+  transition: background-color 0.3s ease;
+  @include custom-scrollbar;
+
+  &__header {
+    text-align: center;
+    padding-top: 48px;
+    margin-bottom: 12px;
+  }
+
+  &__title {
+    width: 199px;
+    margin: 0 auto 12px;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 135%;
+    text-align: center;
+    letter-spacing: -0.02em;
+    color: var(--saiz-color-text);
+    transition: color 0.3s ease;
+  }
+
+  &__subtitle {
+    width: 253px;
+    margin: 0 auto;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 110%;
+    text-align: center;
+    color: var(--saiz-color-text);
+    opacity: 0.7;
+    transition: color 0.3s ease;
+  }
+
+  &__unit-toggle {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 16px;
+  }
+
+  &__gender-section {
+    box-sizing: border-box;
+    width: 343px;
+    margin: 0 auto 16px;
+    padding: 16px;
+    background: var(--saiz-card-bg);
+    border: 1px solid var(--saiz-card-border);
+    border-radius: 12px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  &__gender-label {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: -0.313192px;
+    color: var(--saiz-color-text);
+    margin-bottom: 16px;
+    transition: color 0.3s ease;
+  }
+
+  &__gender-options {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  &__input-row {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10px 20px 16px;
+    width: 343px;
+    height: 58px;
+    margin: 0 auto;
+    background: var(--saiz-input-bg);
+    border: 1px solid var(--saiz-input-border);
+    border-radius: 12px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  &__input-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  &__input-name {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: -0.313192px;
+    color: var(--saiz-color-text);
+    transition: color 0.3s ease;
+  }
+
+  &__input-unit {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 100%;
+    letter-spacing: -0.02em;
+    color: var(--saiz-color-text-muted);
+    transition: color 0.3s ease;
+  }
+
+  &__input-values {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 159px;
+    height: 18px;
+    overflow: hidden;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 30px;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      transition: background 0.3s ease;
+    }
+
+    &::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--saiz-color-background) 0%, transparent 100%);
+    }
+
+    &::after {
+      right: 0;
+      background: linear-gradient(90deg, transparent 0%, var(--saiz-color-background) 100%);
+    }
+  }
+
+  &__value {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 100%;
+    text-align: center;
+    letter-spacing: -0.401592px;
+    color: var(--saiz-color-text);
+    opacity: 0.5;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+
+    &--active {
+      font-weight: 700;
+      opacity: 1;
+    }
+
+    &--adjacent {
+      opacity: 0.6;
+    }
+
+    &:hover:not(&--active) {
+      opacity: 0.8;
+    }
+  }
+
+  &__footer {
+    margin-top: auto;
+    padding-top: 16px;
+  }
+
+  &__submit-btn {
+    width: 343px;
+    height: 48px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: -0.313192px;
+    color: var(--saiz-btn-primary-text);
+    background: var(--saiz-btn-primary-bg);
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background 0.3s ease, color 0.3s ease;
+    
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+.unit-toggle {
+  width: 136px;
+  height: 33px;
+  background: var(--saiz-color-surface);
+  border-radius: 1000px;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  transition: background-color 0.3s ease;
+
+  &__btn {
+    width: 65px;
+    height: 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 13px;
+    letter-spacing: -0.02em;
+    color: var(--saiz-color-text);
+    background: transparent;
+    border: none;
+    border-radius: 89.2757px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &--active {
+      background: var(--saiz-color-primary);
+      color: var(--saiz-color-text-inverse);
+    }
+  }
+}
+
+.gender-pill {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 102px;
+  height: 36px;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: -0.313192px;
+  color: var(--saiz-color-text);
+  background: var(--saiz-btn-secondary-bg);
+  border: 1px solid var(--saiz-btn-secondary-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(.gender-pill--active) {
+    border-color: var(--saiz-color-border);
+  }
+
+  &--active {
+    background: var(--saiz-color-primary);
+    border-color: var(--saiz-color-primary);
+    color: var(--saiz-color-text-inverse);
+  }
+
+  &__check {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--saiz-card-border);
+
+    svg {
+      display: none;
+    }
+  }
+
+  &--active &__check {
+    background: var(--saiz-color-background);
+    border: none;
+
+    svg {
+      display: block;
+      color: var(--saiz-color-text);
+    }
+  }
+}

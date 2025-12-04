@@ -1,0 +1,513 @@
+
+
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'animations';
+@use 'theme';
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+.saiz-widget {
+  font-family: $font-family-primary;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: $color-text;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  &__inactive-message {
+    @include flex-center;
+    padding: $spacing-4;
+    background-color: $color-surface;
+    border-radius: $radius-md;
+    text-align: center;
+
+    p {
+      @include text-caption;
+      color: $color-text-secondary;
+    }
+  }
+
+  &__loading {
+    @include flex-center;
+    padding: $spacing-8;
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 2px solid $color-border;
+      border-top-color: $color-primary;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+  }
+}
+
+
+.saiz-modal {
+  position: fixed;
+  inset: 0;
+  z-index: $z-index-modal;
+  @include flex-center;
+
+  @include mobile {
+    align-items: flex-end;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: modalBackdropIn $transition-normal forwards;
+  }
+
+  &__body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    @include custom-scrollbar;
+    
+    > * {
+      flex: 1;
+      min-height: 100%;
+    }
+  }
+
+  &__footer {
+    padding: $spacing-4;
+    border-top: 1px solid $color-border-light;
+  }
+
+  &__icon-btn {
+    @include reset-button;
+    @include flex-center;
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-full;
+    color: $color-text-secondary;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: $color-surface;
+      color: $color-text;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &.theme-dark {
+    .saiz-modal__container {
+      background-color: $color-dark-background;
+    }
+
+    .saiz-modal__header {
+      border-color: $color-dark-border;
+    }
+
+    .saiz-modal__header-title {
+      color: $color-dark-text;
+    }
+
+    .saiz-modal__footer {
+      border-color: $color-dark-border;
+    }
+  }
+}
+
+
+.btn {
+  @include button-base;
+
+  &--primary {
+    @include button-primary;
+    width: 100%;
+    height: $button-height;
+  }
+
+  &--secondary {
+    @include button-secondary;
+  }
+
+  &--ghost {
+    @include button-ghost;
+  }
+
+  &--icon {
+    @include reset-button;
+    @include flex-center;
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-full;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: $color-surface;
+    }
+  }
+
+  &__icon {
+    display: flex;
+    margin-right: $spacing-2;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+
+.toggle-group {
+  display: inline-flex;
+  background-color: $color-surface;
+  border-radius: $radius-full;
+  padding: $spacing-1;
+
+  &__btn {
+    @include reset-button;
+    padding: $spacing-2 $spacing-4;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-secondary;
+    border-radius: $radius-full;
+    transition: all $transition-fast;
+
+    &--active {
+      background-color: $color-primary;
+      color: $color-background;
+    }
+
+    &:hover:not(.toggle-group__btn--active) {
+      color: $color-text;
+    }
+  }
+}
+
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-2 $spacing-4;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-full;
+  transition: all $transition-fast;
+
+  &--default {
+    background-color: $color-surface;
+    color: $color-text-secondary;
+    border: 1px solid transparent;
+
+    &:hover {
+      border-color: $color-border;
+    }
+  }
+
+  &--active {
+    background-color: $color-primary;
+    color: $color-background;
+  }
+
+  &--selectable {
+    cursor: pointer;
+  }
+
+  &__icon {
+    margin-left: $spacing-2;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+
+
+.scroll-selector {
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  padding: $spacing-2 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  @include custom-scrollbar;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &__item {
+    @include reset-button;
+    flex-shrink: 0;
+    padding: $spacing-2 $spacing-3;
+    font-size: $font-size-base;
+    font-weight: $font-weight-normal;
+    color: $color-text-muted;
+    transition: all $transition-fast;
+
+    &--active {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text;
+    }
+
+    &:hover:not(.scroll-selector__item--active) {
+      color: $color-text-secondary;
+    }
+  }
+}
+
+.info-card {
+  @include card;
+  padding: $spacing-4;
+  position: relative;
+
+  &__content {
+    @include text-body;
+    font-size: $font-size-sm;
+    color: $color-text;
+    line-height: $line-height-relaxed;
+  }
+
+  &__number {
+    position: absolute;
+    bottom: $spacing-3;
+    right: $spacing-3;
+    @include flex-center;
+    width: 24px;
+    height: 24px;
+    background-color: $color-primary;
+    color: $color-background;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    border-radius: $radius-full;
+  }
+}
+
+
+.accordion {
+  border: 1px solid $color-border-light;
+  border-radius: $radius-lg;
+  overflow: hidden;
+
+  &__item {
+    border-bottom: 1px solid $color-border-light;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__header {
+    @include reset-button;
+    @include flex-between;
+    width: 100%;
+    padding: $spacing-4;
+    text-align: left;
+    transition: background-color $transition-fast;
+
+    &:hover {
+      background-color: $color-surface;
+    }
+
+    &-left {
+      @include flex-start;
+      gap: $spacing-3;
+    }
+
+    &-icon {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    &-title {
+      font-size: $font-size-base;
+      font-weight: $font-weight-medium;
+      color: $color-text;
+    }
+
+    &-arrow {
+      transition: transform $transition-fast;
+      color: $color-text-secondary;
+
+      &--open {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &__content {
+    padding: 0 $spacing-4 $spacing-4;
+    animation: slideDown $transition-fast forwards;
+  }
+}
+
+
+.fit-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-1 $spacing-2;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-sm;
+
+  &--tight {
+    background-color: rgba($color-fit-tight, 0.1);
+    color: $color-fit-tight;
+  }
+
+  &--right {
+    background-color: rgba($color-fit-right, 0.1);
+    color: $color-fit-right;
+  }
+
+  &--loose {
+    background-color: rgba($color-fit-loose, 0.1);
+    color: $color-fit-loose;
+  }
+}
+
+
+.screen-loader {
+  @include flex-center;
+  width: 100%;
+  height: 300px;
+
+  &__spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid $color-border;
+    border-top-color: $color-primary;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+}
+
+
+.size-gauge {
+  width: 100%;
+  padding: $spacing-4 0;
+
+  &__track {
+    position: relative;
+    height: 2px;
+    background-color: $color-border;
+    border-radius: $radius-full;
+  }
+
+  &__indicator {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    background-color: $color-primary;
+    border-radius: 50%;
+    transition: left $transition-normal;
+  }
+
+  &__labels {
+    @include flex-between;
+    margin-top: $spacing-2;
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+  }
+
+  &__curve {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+.theme-toggle {
+  @include flex-center;
+  gap: $spacing-2;
+
+  &__switch {
+    position: relative;
+    width: 48px;
+    height: 24px;
+    background-color: $color-surface;
+    border-radius: $radius-full;
+    cursor: pointer;
+    transition: background-color $transition-fast;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background-color: $color-background;
+      border-radius: 50%;
+      box-shadow: $shadow-sm;
+      transition: transform $transition-fast;
+    }
+
+    &--dark {
+      background-color: $color-primary;
+
+      &::after {
+        transform: translateX(24px);
+      }
+    }
+  }
+
+  &__label {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+}
+
+
+.text-center {
+  text-align: center;
+}
+
+.text-secondary {
+  color: $color-text-secondary;
+}
+
+.mt-2 {
+  margin-top: $spacing-2;
+}
+
+.mt-4 {
+  margin-top: $spacing-4;
+}
+
+.mb-2 {
+  margin-bottom: $spacing-2;
+}
+
+.mb-4 {
+  margin-bottom: $spacing-4;
+}
+
+.hidden {
+  display: none !important;
+}
+

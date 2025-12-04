@@ -1,0 +1,114 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.info-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0 16px;
+  padding-bottom: 16px;
+  overflow-y: auto;
+  background: var(--saiz-color-background);
+  transition: background-color 0.3s ease;
+  @include custom-scrollbar;
+
+  &__header {
+    padding-top: 24px;
+    margin-bottom: 24px;
+  }
+
+  &__title {
+    width: 253px;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 135%;
+    letter-spacing: -0.02em;
+    color: var(--saiz-color-text);
+    margin: 0;
+    transition: color 0.3s ease;
+  }
+
+  &__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    padding-top: 90px;
+  }
+
+  &__footer {
+    margin-top: auto;
+    padding-top: 24px;
+  }
+
+  &__submit-btn {
+    width: 343px;
+    height: 48px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: -0.313192px;
+    color: var(--saiz-btn-primary-text);
+    background: var(--saiz-btn-primary-bg);
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background 0.3s ease, color 0.3s ease;
+    
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+.info-card {
+  box-sizing: border-box;
+  position: relative;
+  width: 343px;
+  height: 160px;
+  margin: 0 auto;
+  padding: 16px;
+  padding-right: 52px;
+  background: var(--saiz-card-bg);
+  border: 1px solid var(--saiz-card-border);
+  border-radius: 20px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+
+  &__content {
+    width: 311px;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 135%;
+    color: var(--saiz-color-text);
+    margin: 0;
+    transition: color 0.3s ease;
+  }
+
+  &__number {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--saiz-color-primary);
+    border-radius: 50%;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 110%;
+    color: var(--saiz-color-text-inverse);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}

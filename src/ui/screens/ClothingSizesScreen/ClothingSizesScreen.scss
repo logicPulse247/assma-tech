@@ -1,0 +1,298 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.clothing-sizes-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100%;
+  padding: 0 16px;
+  background: var(--saiz-color-background);
+  transition: background-color 0.3s ease;
+
+  &__header {
+    text-align: center;
+    padding: 24px 0 20px;
+  }
+
+  &__title {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 135%;
+    letter-spacing: -0.02em;
+    color: var(--saiz-color-text);
+    margin: 0 0 12px;
+    transition: color 0.3s ease;
+  }
+
+  &__subtitle {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 110%;
+    text-align: center;
+    color: var(--saiz-color-text);
+    opacity: 0.7;
+    margin: 0;
+    transition: color 0.3s ease;
+  }
+
+  &__accordion {
+    flex: 1;
+    overflow-y: auto;
+    @include custom-scrollbar;
+  }
+
+  &__footer {
+    margin-top: auto;
+    padding: 16px 0 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__skip-btn {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: -0.313192px;
+    color: var(--saiz-color-text);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 8px 16px;
+    transition: color 0.3s ease;
+  }
+
+  &__next-btn {
+    width: 343px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Archivo', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.313192px;
+    color: var(--saiz-btn-primary-text);
+    background: var(--saiz-btn-primary-bg);
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background 0.3s ease, color 0.3s ease;
+    
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+.accordion-item {
+  box-sizing: border-box;
+  width: 343px;
+  margin: 0 auto 8px;
+  background: var(--saiz-card-bg);
+  border: 1px solid var(--saiz-card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+
+  &--expanded {
+    border-color: var(--saiz-card-border);
+  }
+
+  &__header {
+    width: 100%;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  &__header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  &__title {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 135%;
+    letter-spacing: -0.02em;
+    color: var(--saiz-color-text);
+    transition: color 0.3s ease;
+  }
+
+  &__chevron {
+    width: 24px;
+    height: 24px;
+    color: var(--saiz-color-text);
+    transition: transform 0.2s ease, color 0.3s ease;
+    transform: rotate(90deg);
+
+    &--open {
+      transform: rotate(-90deg);
+    }
+  }
+
+  &__content {
+    padding: 0 16px 16px;
+  }
+}
+
+.size-system-toggle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+
+  &__container {
+    width: 253px;
+    height: 37px;
+    background: var(--saiz-color-surface);
+    border-radius: 89.2757px;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    position: relative;
+    transition: background-color 0.3s ease;
+  }
+
+  &__btn {
+    flex: 1;
+    height: 33px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 13px;
+    letter-spacing: -0.02em;
+    border: none;
+    border-radius: 89.2757px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: transparent;
+    color: var(--saiz-color-text);
+
+    &--active {
+      background: var(--saiz-color-primary);
+      color: var(--saiz-color-text-inverse);
+    }
+  }
+}
+
+.size-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 10px 20px 16px;
+  width: 311px;
+  height: 58px;
+  margin: 0 auto 8px;
+  background: var(--saiz-input-bg);
+  border: 1px solid var(--saiz-input-border);
+  border-radius: 12px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &__label {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: -0.313192px;
+    color: var(--saiz-color-text);
+    flex-shrink: 0;
+    transition: color 0.3s ease;
+  }
+
+  &__values {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 159px;
+    height: 18px;
+    overflow: hidden;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 30px;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      transition: background 0.3s ease;
+    }
+
+    &::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--saiz-color-background) 0%, transparent 100%);
+    }
+
+    &::after {
+      right: 0;
+      background: linear-gradient(90deg, transparent 0%, var(--saiz-color-background) 100%);
+    }
+  }
+
+  &__values-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+.size-value {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 100%;
+  text-align: center;
+  letter-spacing: -0.401592px;
+  color: var(--saiz-color-text);
+  opacity: 0.5;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+  white-space: nowrap;
+
+  &--active {
+    font-weight: 700;
+    opacity: 1;
+  }
+
+  &--adjacent {
+    opacity: 0.6;
+  }
+
+  &:hover:not(&--active) {
+    opacity: 0.8;
+  }
+}
